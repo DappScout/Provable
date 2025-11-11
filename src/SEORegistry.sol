@@ -24,14 +24,14 @@ contract SEORegistry {
      * @dev Contains essential token information for UI display and validation
      */
     struct TokenInfo {
-        string symbol;      // Token symbol for display purposes
-        uint8 decimals;     // Token decimals for amount calculations
-        bool active;        // Whether token is currently active (can be disabled independently)
+        string symbol; // Token symbol for display purposes
+        uint8 decimals; // Token decimals for amount calculations
+        bool active; // Whether token is currently active (can be disabled independently)
     }
 
     /// @notice Mapping of token addresses to their detailed information
     mapping(address => TokenInfo) public tokenInfo;
-    
+
     /// @notice Contract owner with administrative privileges to manage token whitelist
     address public owner;
 
@@ -39,11 +39,11 @@ contract SEORegistry {
     /// @param token Address of the whitelisted token
     /// @param symbol Token symbol for identification
     event TokenListed(address indexed token, string symbol);
-    
+
     /// @notice Emitted when a token is removed from the whitelist
     /// @param token Address of the delisted token
     event TokenUnlisted(address indexed token);
-    
+
     /// @notice Emitted when base price is updated (legacy event, may be unused)
     /// @param newPrice The new base price value
     event BasePriceUpdated(uint256 newPrice);

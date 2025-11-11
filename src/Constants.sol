@@ -13,7 +13,7 @@ contract Constants {
      * @dev Used in SEOEscrow.createAJob() to prevent DoS attacks
      */
     uint256 internal constant MAX_JOBS_PER_CLIENT = 5;
-    
+
     /**
      * @notice Platform fee in basis points (250 = 2.5%)
      * @dev Used in fee calculation: (amount * PLATFORM_FEE_BPS) / BPS_DENOMINATOR
@@ -25,7 +25,6 @@ contract Constants {
      * @dev Standard denominator for precise percentage math without floats
      */
     uint256 public constant BPS_DENOMINATOR = 10000;
-
 
     /**
      * @notice Client review period before automatic fund release (7 days)

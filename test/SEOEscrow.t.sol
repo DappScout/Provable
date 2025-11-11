@@ -74,5 +74,5 @@ contract SEOEscrowTest is BaseTest {
         vm.prank(client);
         vm.expectRevert();
         escrow.payAndLockFunds{value: 0.5 ether}(jobId, 0.5 ether);
-}
+    }
 }

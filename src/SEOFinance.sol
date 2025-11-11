@@ -24,13 +24,13 @@ contract SEOFinance is Constants, ReentrancyGuard {
 
     /// @notice Reference to the SEOEscrow contract authorized to call custody functions
     SEOEscrow public escrow;
-    
+
     /// @notice Contract owner with administrative privileges
     address public owner;
 
     /// @notice Accumulated platform fees in ETH awaiting collection
     uint256 public feeAmountETH;
-    
+
     /// @notice Accumulated platform fees per ERC20 token awaiting collection
     /// @dev token address => accumulated fee amount mapping
     mapping(address => uint256) public feeAmountERC20;
@@ -45,38 +45,38 @@ contract SEOFinance is Constants, ReentrancyGuard {
     /// @notice Emitted when the escrow contract address is set or updated
     /// @param escrow Address of the authorized escrow contract
     event EscrowSet(address indexed escrow);
-    
+
     /// @notice Emitted when ERC20 tokens are deposited for a job
     /// @param jobId The job receiving the deposit
     /// @param token Address of the deposited token
     /// @param amount Net amount deposited (after platform fees)
     event ERC20Deposited(uint256 indexed jobId, address indexed token, uint256 amount);
-    
+
     /// @notice Emitted when ETH is deposited for a job
     /// @param jobId The job receiving the deposit
     /// @param amount Net amount deposited (after platform fees)
     event ETHDeposited(uint256 indexed jobId, uint256 amount);
-    
+
     /// @notice Emitted when ERC20 tokens are released from escrow
     /// @param jobId The job releasing funds
     /// @param token Address of the released token
     /// @param to Recipient address
     /// @param amount Amount released
     event ERC20Released(uint256 indexed jobId, address indexed token, address indexed to, uint256 amount);
-    
+
     /// @notice Emitted when ETH is released from escrow
     /// @param jobId The job releasing funds
     /// @param to Recipient address
     /// @param amount Amount released
     event ETHReleased(uint256 indexed jobId, address indexed to, uint256 amount);
-    
+
     /// @notice Emitted when ERC20 tokens are refunded from escrow
     /// @param jobId The job being refunded
     /// @param token Address of the refunded token
     /// @param to Refund recipient address
     /// @param amount Amount refunded
     event ERC20Refunded(uint256 indexed jobId, address indexed token, address indexed to, uint256 amount);
-    
+
     /// @notice Emitted when ETH is refunded from escrow
     /// @param jobId The job being refunded
     /// @param to Refund recipient address

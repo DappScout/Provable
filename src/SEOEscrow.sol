@@ -64,17 +64,17 @@ contract SEOEscrow is Constants, ReentrancyGuard, AutomationCompatibleInterface 
     /// @notice Mapping from job ID to job data
     /// @dev Job IDs start from 1 (jobCount starts at 0, incremented before use)
     mapping(uint256 => Job) public jobs;
-    
+
     /// @notice Number of active jobs per client address for rate limiting
     /// @dev Incremented on job creation, decremented on completion/cancellation/resolution
     mapping(address => uint256) public jobsPerClient;
 
     /// @notice Reference to SEOFinance contract for payment custody and transfers
     SEOFinance public finance;
-    
+
     /// @notice Reference to SEOArbiter contract for dispute resolution
     SEOArbiter public arbiter;
-    
+
     /// @notice Reference to SEORegistry contract for token whitelist validation
     SEORegistry public registry;
 
@@ -87,41 +87,41 @@ contract SEOEscrow is Constants, ReentrancyGuard, AutomationCompatibleInterface 
     event JobCreated(
         uint256 indexed jobId, address indexed client, address indexed freelancer, address token, uint256 budget
     );
-    
+
     /// @notice Emitted when freelancer accepts and signs the job contract
     /// @param jobId The job being signed
     /// @param freelancer Address of the freelancer signing
     event ContractSigned(uint256 indexed jobId, address indexed freelancer);
-    
+
     /// @notice Emitted when funds are locked into escrow (deprecated - use FundsPaidAndLocked)
     /// @param jobId The job receiving funds
     /// @param amount Amount locked in escrow
     event FundsLocked(uint256 indexed jobId, uint256 amount);
-    
+
     /// @notice Emitted when client deposits payment into escrow
     /// @param jobId The job being funded
     /// @param amount Gross amount paid (before platform fees)
     event FundsPaidAndLocked(uint256 indexed jobId, uint256 amount);
-    
+
     /// @notice Emitted when freelancer marks job as completed
     /// @param jobId The job being marked complete
     event JobCompleted(uint256 indexed jobId);
-    
+
     /// @notice Emitted when either party opens a dispute
     /// @param jobId The job under dispute
     /// @param by Address of the party opening the dispute
     event DisputeOpened(uint256 indexed jobId, address indexed by);
-    
+
     /// @notice Emitted when arbiter resolves a dispute
     /// @param jobId The job with resolved dispute
     /// @param clientAmount Amount awarded to client
     /// @param freelancerAmount Amount awarded to freelancer
     event DisputeResolved(uint256 indexed jobId, uint256 clientAmount, uint256 freelancerAmount);
-    
+
     /// @notice Emitted when client cancels job before funding
     /// @param jobId The cancelled job
     event JobCancelled(uint256 indexed jobId);
-    
+
     /// @notice Emitted when Chainlink Automation auto-completes a job
     /// @param jobId The auto-completed job
     event JobAutoCompleted(uint256 indexed jobId);
@@ -376,7 +376,6 @@ contract SEOEscrow is Constants, ReentrancyGuard, AutomationCompatibleInterface 
         emit JobCancelled(jobId);
     }
 
-
     /**
      * @notice Chainlink Automation calls this to check if upkeep is needed
      * @dev Scans recent jobs for auto-completion eligibility after review period expires
@@ -386,7 +385,9 @@ contract SEOEscrow is Constants, ReentrancyGuard, AutomationCompatibleInterface 
      * @custom:automation Triggers when completedAt + REVIEW_PERIOD < block.timestamp
      * @custom:efficiency Scans in reverse chronological order (newest jobs first)
      */
-    function checkUpkeep(bytes calldata /* checkData */)
+    function checkUpkeep(
+        bytes calldata /* checkData */
+    )
         external
         view
         override
