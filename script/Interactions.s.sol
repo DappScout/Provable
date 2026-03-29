@@ -12,7 +12,6 @@ import {SEOEscrow} from "../src/SEOEscrow.sol";
  * @dev Provides information and helper functions for Chainlink Automation setup
  */
 contract RegisterAutomation is Script {
-
     /**
      * @notice Main entry point for the script
      * @dev Provides instructions for manual Chainlink Automation registration
@@ -79,7 +78,6 @@ contract RegisterAutomation is Script {
  * @dev Useful for debugging Chainlink Automation
  */
 contract CheckUpkeep is Script {
-
     /**
      * @notice Check if upkeep is needed for a specific escrow
      * @param escrowAddress Address of SEOEscrow contract
@@ -121,7 +119,6 @@ contract CheckUpkeep is Script {
  * @dev Creates a job that can be used to test the automation flow
  */
 contract TestJob is Script {
-
     /**
      * @notice Create a test job for automation testing
      * @param escrowAddress Address of SEOEscrow contract
@@ -155,12 +152,13 @@ contract TestJob is Script {
         vm.startBroadcast();
 
         // Create job
-        uint256 jobId = SEOEscrow(escrowAddress).createAJob(
-            address(0), // ETH payment
-            freelancer,
-            budget,
-            deadline
-        );
+        uint256 jobId = SEOEscrow(escrowAddress)
+            .createAJob(
+                address(0), // ETH payment
+                freelancer,
+                budget,
+                deadline
+            );
 
         console.log("\n[OK] Job created with ID:", jobId);
         console.log("\nNext steps:");
@@ -181,7 +179,6 @@ contract TestJob is Script {
  * @dev Useful for debugging and monitoring job state
  */
 contract JobInfo is Script {
-
     /**
      * @notice Get info for a job
      * @dev Usage: forge script script/Interactions.s.sol:JobInfo --sig "run(address,uint256)" <escrowAddress> <jobId>

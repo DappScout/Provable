@@ -16,7 +16,6 @@ import {SEOEscrow} from "../src/SEOEscrow.sol";
  * @dev Follows the pattern from Example/scripts/DeployAirdrop.s.sol
  */
 contract DeploySEO is Script {
-
     /**
      * @notice Struct to hold all deployed contract addresses
      * @dev Makes it easy to return and save deployment info
@@ -42,7 +41,6 @@ contract DeploySEO is Script {
      * @return Deployment struct with all deployed contracts
      */
     function deploySEOSystem() public returns (Deployment memory) {
-
         // Get network configuration
         HelperConfig helperConfig = new HelperConfig();
         HelperConfig.NetworkConfig memory config = helperConfig.getConfig();
@@ -83,11 +81,7 @@ contract DeploySEO is Script {
         // STEP 4: Deploy SEOEscrow (Main Contract)
         // ============================================
         console.log("\n4/4 Deploying SEOEscrow...");
-        SEOEscrow escrow = new SEOEscrow(
-            payable(address(finance)),
-            address(arbiter),
-            address(registry)
-        );
+        SEOEscrow escrow = new SEOEscrow(payable(address(finance)), address(arbiter), address(registry));
         console.log("    Escrow deployed at:", address(escrow));
 
         // ============================================
@@ -137,11 +131,7 @@ contract DeploySEO is Script {
 
         // Return deployment info
         return Deployment({
-            registry: registry,
-            arbiter: arbiter,
-            finance: finance,
-            escrow: escrow,
-            helperConfig: helperConfig
+            registry: registry, arbiter: arbiter, finance: finance, escrow: escrow, helperConfig: helperConfig
         });
     }
 }

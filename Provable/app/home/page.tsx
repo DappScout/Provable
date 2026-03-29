@@ -50,44 +50,46 @@ export default function HomePage() {
           <h2 className="text-white text-3xl font-bold mb-12">
             How it works
           </h2>
-          <div className="flex items-start justify-between">
-            {/* Steps List - Takes 2/3 width for better text flow */}
-            <div className="w-2/3 pr-8 space-y-4">
+          <div className="space-y-8">
+          <div className="grid grid-cols-12 gap-6 items-start">
+            {/* Steps List - Takes up 2/3 of width initially, then more space for steps 3-4 */}
+            <div className="col-span-8 space-y-4">
               {/* Step 1 */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0 mt-1">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0">
                   <span className="text-[#121212] text-xl font-bold">1</span>
                 </div>
-                <p className="text-white text-base leading-relaxed">Find a SEO specialist</p>
+                <p className="text-white text-base">Find a SEO specialist</p>
               </div>
 
               {/* Step 2 */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0 mt-1">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0">
                   <span className="text-[#121212] text-xl font-bold">2</span>
                 </div>
-                <p className="text-white text-base leading-relaxed">Agree on budget and timeline</p>
+                <p className="text-white text-base">Agree on budget and timeline</p>
               </div>
-
-              {/* Step 3 */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0 mt-1">
+              </div>
+              
+              {/* Step 3 - Gets more space as arrow is above */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0">
                   <span className="text-[#121212] text-xl font-bold">3</span>
                 </div>
-                <p className="text-white text-base leading-relaxed">The work gets done</p>
+                <p className="text-white text-base">The work gets done</p>
               </div>
 
-              {/* Step 4 */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0 mt-1">
+              {/* Step 4 - Gets more space as arrow is above */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-full bg-[#6DD4C5] flex items-center justify-center flex-shrink-0">
                   <span className="text-[#121212] text-xl font-bold">4</span>
                 </div>
-                <p className="text-white text-base leading-relaxed">You reach website growth your goals</p>
+                <p className="text-white text-base">You reach website growth your goals</p>
               </div>
             </div>
 
-            {/* Target with Arrow 3D Image */}
-            <div className="w-1/3 flex justify-center">
+            {/* Target with Arrow 3D Image - Takes up 1/3 of width, positioned at top */}
+            <div className="col-span-4 flex justify-center">
               <div className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48">
                 {/* Blurred duplicate for glow effect */}
                 <Image

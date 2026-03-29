@@ -70,5 +70,4 @@ contract SEOFinanceTest is BaseTest {
         finance.setFeeCollector(newFeeCollector);
         assertEq(finance.feeCollector(), newFeeCollector);
     }
-    
 }

@@ -26,7 +26,6 @@ abstract contract CodeConstants {
  * @dev Follows the pattern from Example/scripts/HelperConfig.s.sol
  */
 contract HelperConfig is Script, CodeConstants {
-
     error HelperConfig__InvalidChainId();
 
     /**
